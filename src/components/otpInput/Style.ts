@@ -6,6 +6,18 @@ export default StyleSheet.create({
     marginTop: 20,
     alignItems: 'center'
   },
+  boxWrapper: {
+  width: 50,
+  height: 55,
+  marginHorizontal: 6,
+  borderWidth: 2,
+  borderRadius: 10,
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: 'white',
+  shadowColor: '#000',
+  elevation: 4,
+},
   box: {
     borderWidth: 1,
     borderColor: '#aaa',

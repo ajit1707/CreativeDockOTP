@@ -10,12 +10,29 @@ type Props = {
 const OTPInput = ({ code, setCode }: Props) => {
   const inputs = useRef<TextInput[]>([]);
 
+  React.useEffect(() => {
+    if (inputs.current[0]) {
+      inputs.current[0].focus();
+    }
+  }, []);
+
   const handleChange = (value: string, index: number) => {
+    if (value.length > 1) {
+      const digits = value.split('').slice(0, code.length);
+      setCode(digits);
+      const lastIndex = digits.findIndex((d) => d === '');
+      if (lastIndex === -1) {
+        inputs.current[code.length - 1]?.focus();
+      } else {
+        inputs.current[lastIndex]?.focus();
+      }
+      return;
+    }
     const digits = [...code];
     digits[index] = value;
     setCode(digits);
 
-    if (value && index < 3) {
+    if (value && index < code.length - 1) {
       inputs.current[index + 1].focus();
     }
   };
