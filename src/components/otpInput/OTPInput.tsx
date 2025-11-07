@@ -5,16 +5,28 @@ import OTPInputStyles from './Style';
 type Props = {
   code: string[];
   setCode: (val: string[]) => void;
+  onComplete?: (otp: string) => void; // Optional added callback for auto-submit
 };
 
-const OTPInput = ({ code, setCode }: Props) => {
+const OTPInput = ({ code, setCode, onComplete }: Props) => {
   const inputs = useRef<TextInput[]>([]);
+  const [isSubmitted, setIsSubmitted] = React.useState(false);
 
   React.useEffect(() => {
     if (inputs.current[0]) {
       inputs.current[0].focus();
     }
   }, []);
+
+  // Auto-submit when all fields are filled, only once
+  React.useEffect(() => {
+    if (onComplete && code.every((d) => d !== '') && !isSubmitted) {
+      setIsSubmitted(true);
+      onComplete(code.join(''));
+    } else if (code.some((d) => d === '')) {
+      setIsSubmitted(false);
+    }
+  }, [code, onComplete, isSubmitted]);
 
   const handleChange = (value: string, index: number) => {
     if (value.length > 1) {

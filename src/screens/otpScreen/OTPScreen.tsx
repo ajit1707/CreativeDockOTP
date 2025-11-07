@@ -35,13 +35,21 @@ const OtpScreen = () => {
         
         setLoading(true);
         // Verify button logs OTP
-        console.log('Verifying OTP:', otp); 
+        console.log('Verifying OTP:', otp);
 
         setTimeout(() => {
             setLoading(false);
             Alert.alert(Constants.OTP_SUCCESS);
             navigation.push('Success');
         }, 2000); // Mock network delay
+    };
+
+    const handleOtpComplete = (otp: string) => {
+        console.log('OTP entered:', otp);
+        if (otp.length === 4) {
+            handleVerify();
+            setCode(['', '', '', '']);
+        };
     };
 
     const handleResend = () => {
@@ -54,8 +62,8 @@ const OtpScreen = () => {
             <Text style={OTPScreenStyle.title}>{Constants.OTP_TITLE}</Text>
             <Text style={OTPScreenStyle.text}>{Constants.OTP_ENTER_CODE}</Text>
             <Text style={OTPScreenStyle.email}>{Constants.OTP_EMAIL}</Text>
-
-            <OTPInput code={code} setCode={setCode} />
+            {/* Auto-Submit on Complete */}
+            <OTPInput code={code} setCode={setCode} onComplete={handleOtpComplete}/>
 
             <Button
                 title={Constants.OTP_VERIFY}
