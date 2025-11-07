@@ -1,0 +1,58 @@
+import React, { useRef } from 'react';
+import { View, TextInput, NativeSyntheticEvent, TextInputKeyPressEventData } from 'react-native';
+import OTPInputStyles from './Style';
+
+type Props = {
+  code: string[];
+  setCode: (val: string[]) => void;
+};
+
+const OTPInput = ({ code, setCode }: Props) => {
+  const inputs = useRef<TextInput[]>([]);
+
+  const handleChange = (value: string, index: number) => {
+    const digits = [...code];
+    digits[index] = value;
+    setCode(digits);
+
+    if (value && index < 3) {
+      inputs.current[index + 1].focus();
+    }
+  };
+
+  const handleKeyPress = (
+    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    index: number
+  ) => {
+    if (e.nativeEvent.key === 'Backspace') {
+      if (code[index] === '' && index > 0) {
+        inputs.current[index - 1].focus();
+        const digits = [...code];
+        digits[index - 1] = '';
+        setCode(digits);
+      }
+    }
+  };
+
+  return (
+    <View style={OTPInputStyles.container}>
+      {code.map((digit, i) => (
+        <TextInput
+          key={i}
+          ref={(ref) => {
+            inputs.current[i] = ref!;
+          }}
+          secureTextEntry
+          style={OTPInputStyles.box}
+          keyboardType='number-pad'
+          maxLength={1}
+          value={digit}
+          onChangeText={(val) => handleChange(val, i)}
+          onKeyPress={(val) => handleKeyPress(val, i)}
+        />
+      ))}
+    </View>
+  );
+};
+
+export default OTPInput;

@@ -16,10 +16,10 @@ end
 
 target 'CreativeDockOTP' do
   config = use_native_modules!
+  pod 'RNGestureHandler', :path => '../node_modules/react-native-gesture-handler'
 
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
@@ -28,7 +28,6 @@ target 'CreativeDockOTP' do
       installer,
       config[:reactNativePath],
       :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
     )
   end
 end
